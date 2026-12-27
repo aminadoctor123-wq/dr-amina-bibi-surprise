@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Amna Bibi - Birthday Surprise</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: #f5d782;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen.active { display: flex; }
+
+.card {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px 20px;
+  border: 1px solid #c49b42;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#17130c,#080808);
+  box-shadow: 0 0 25px #8b6b24;
+}
+
+h1 { color: #f5d782; font-size: 29px; }
+h2 { color: #e8c46a; }
+p { color: white; line-height: 1.8; }
+
+button {
+  background: linear-gradient(135deg,#f5d782,#b8862b);
+  color: #100d07;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 23px;
+  margin: 10px 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input {
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #d5ad53;
+  background: #222;
+  color: white;
+  width: 85%;
+  max-width: 300px;
+  font-size: 17px;
+  text-align: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.photo {
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid #c49b42;
+  border-radius: 12px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gold { color: #f5d782; }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSWORD -->
+<section class="screen active" id="one">
+ <div class="card">
+  <h1>👑 A ROYAL SURPRISE 👑</h1>
+  <h2>For Doctor Sahiba!</h2>
+  <p>A very special person is waiting for a very special surprise...</p>
+  <p>But first, prove that you are the birthday queen! 😂</p>
+  <input id="password" type="password" placeholder="Enter Password">
+  <br>
+  <button onclick="unlock()">UNLOCK MY SURPRISE ✨</button>
+  <p id="error"></p>
+  <p class="gold">Hint: Your new birthday level 😉</p>
+ </div>
+</section>
+
+<!-- PAGE 2: WELCOME -->
+<section class="screen" id="two">
+ <div class="card">
+  <h1>🎉 LEVEL 23 UNLOCKED! 🎉</h1>
+  <h2>Welcome, Dr. Amna Bibi! 👑</h2>
+  <p>Congratulations, Doctor Sahiba!</p>
+  <p>You have officially entered Level 23.</p>
+  <p>New age, same attitude, unlimited drama! 😂</p>
+  <button onclick="showPage('three')">LET'S BEGIN →</button>
+ </div>
+</section>
+
+<!-- PAGE 3: MEMORY LANE -->
+<section class="screen" id="three">
+ <div class="card">
+  <h1>✨ MEMORY LANE ✨</h1>
+  <p>Some people make ordinary moments feel special.</p>
+  <p>And some memories deserve a permanent place in our hearts. 💛</p>
+
+  <div class="gallery">
+   <div class="photo">
+    <img src="31884.jpg" alt="Memory One">
+   </div>
+   <div class="photo">
+    <img src="31888.jpg" alt="Memory Two">
+   </div>
+   <div class="photo">
+    <img src="31891.jpg" alt="Memory Three">
+   </div>
+  </div>
+
+  <p>Three little memories, countless beautiful feelings! 🥹</p>
+  <button onclick="showPage('four')">NEXT SURPRISE →</button>
+ </div>
+</section>
+
+<!-- PAGE 4: DOCTOR QUIZ -->
+<section class="screen" id="four">
+ <div class="card">
+  <h1>😂 THE DOCTOR QUIZ 😂</h1>
+  <h2>Question No. 1</h2>
+  <p>What is your current birthday level?</p>
+
+  <button onclick="quiz(false)">Level 18</button>
+  <button onclick="quiz(true)">Level 23 👑</button>
+  <button onclick="quiz(false)">Forever 21 😂</button>
+
+  <p id="feedback"></p>
+  <button onclick="showPage('five')">NEXT →</button>
+ </div>
+</section>
+
+<!-- PAGE 5: GIFT -->
+<section class="screen" id="five">
+ <div class="card">
+  <h1>🎁 A LITTLE GIFT 🎁</h1>
+  <p>Doctor Sahiba, you have one special gift waiting!</p>
+  <p>Ready? Don't get too emotional! 😂</p>
+
+  <button onclick="openGift()">OPEN YOUR GIFT 💛</button>
+
+  <div id="giftMessage"></div>
+
+  <button onclick="showPage('six')">FINAL SURPRISE →</button>
+ </div>
+</section>
+
+<!-- PAGE 6: FINAL SURPRISE -->
+<section class="screen" id="six">
+ <div class="card">
+  <h1>🚨 BREAKING NEWS! 🚨</h1>
+  <h2>THE QUEEN HAS TURNED 23! 👑</h2>
+
+  <p>Attention everyone! Please maintain silence.</p>
+  <p>Our favourite Doctor Sahiba has officially upgraded to Level 23! 😂</p>
+
+  <h2>📢 Important Birthday Announcement</h2>
+
+  <p>Age is just a number...</p>
+  <p>But your drama? That's a lifetime subscription! 😂</p>
+
+  <p>Your beauty is timeless, your smile is priceless, and your attitude is... well, beyond medical treatment! 🤣</p>
+
+  <h2>🥹 But Seriously...</h2>
+
+  <p>May Allah bless you with endless happiness, good health, success, peace and everything your heart wishes for.</p>
+
+  <p>May every new chapter bring you more reasons to smile. Keep shining and keep being wonderfully YOU. 💛</p>
+
+  <h2>One Last Secret... 🤫</h2>
+
+  <p>No matter how old you get, how successful you become, or how many people call you Doctor Sahiba...</p>
+
+  <p>You will ALWAYS have to tolerate my nonsense! 😂❤️</p>
+
+  <h1>HAPPY BIRTHDAY, DOCTOR SAHIBA! 🎂</h1>
+
+  <h2>With Love, Noori ❤️</h2>
+  <p>Official Birthday Surprise Planner</p>
+  <p>Unofficial Headache Department 😂</p>
+
+  <p class="gold">Made with lots of love, laughter and a little bit of drama! ✨</p>
+ </div>
+</section>
+
+<script>
+function showPage(id) {
+ document.querySelectorAll('.screen').forEach(function(page) {
+  page.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function unlock() {
+ const value = document.getElementById('password').value.trim();
+
+ if(value.toLowerCase() === 'level23') {
+  showPage('two');
+ } else {
+  document.getElementById('error').innerText =
+  "Oops Doctor Sahiba! Wrong password! Try again 😂";
+ }
+}
+
+function quiz(correct) {
+ document.getElementById('feedback').innerText =
+ correct
+ ? "CORRECT! 👑 You are officially Level 23 Queen! 🎉"
+ : "Wrong answer! Doctor Sahiba, try again! 😂";
+}
+
+function openGift() {
+ document.getElementById('giftMessage').innerHTML =
+ "<h2>🎉 SURPRISE! 🎉</h2>" +
+ "<p>Your gift is a reminder that you are loved, appreciated and truly special. 💛</p>" +
+ "<p>May your life always be filled with beautiful surprises! 🥹</p>";
+}
+</script>
+
+</body>
+</html>
+
